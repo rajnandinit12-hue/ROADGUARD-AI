@@ -1,4 +1,5 @@
 import csv
+import json
 from pathlib import Path
 
 import streamlit as st
@@ -171,11 +172,23 @@ div[data-testid="stMetric"] { background:linear-gradient(180deg,#ffffff,#f3f9fd)
  box-shadow:0 8px 22px rgba(13,31,53,.06); border-left:5px solid #14c8b4; }
 div[data-testid="stMetricLabel"] p { color:#46596e !important; font:600 12.5px 'JetBrains Mono',monospace; letter-spacing:.4px; text-transform:uppercase; }
 div[data-testid="stMetricValue"] { color:#0d1f35 !important; font-family:'JetBrains Mono',monospace !important; font-weight:700; }
-.stProgress > div > div > div > div { background:linear-gradient(90deg,#14c8b4,#1e6fd9,#7a5cff) !important; }
-.stProgress > div > div > div { background:#d3e2ee !important; }
+.rg-bar { height:10px; background:#d3e2ee; border-radius:10px; overflow:hidden; margin:0 0 8px; box-shadow:inset 0 1px 2px rgba(13,31,53,.14); }
+.rg-fill { height:100%; border-radius:10px; background:linear-gradient(90deg,#14c8b4,#1e6fd9,#7a5cff); }
 div[data-testid="stImage"] img { border-radius:16px; box-shadow:0 10px 26px rgba(13,31,53,.14); }
 div[data-testid="stCaptionContainer"], .stCaption { color:#46596e !important; font-size:12.5px; }
-div[data-testid="stAlert"] { border-radius:16px; }
+div[data-testid="stAlert"] { background:linear-gradient(90deg,#e6f3fd,#f1f8fe) !important; border:1px solid #b9d6ee; border-left:5px solid #1e6fd9; border-radius:14px; }
+div[data-testid="stAlert"] * { color:#12395c !important; }
+div[data-testid="stAlert"]:has([data-testid="stAlertContentWarning"]) { background:linear-gradient(90deg,#fff4d9,#fffaf0) !important; border-color:#f0d58a; border-left-color:#e0a100; }
+div[data-testid="stAlert"]:has([data-testid="stAlertContentWarning"]) * { color:#5a3d00 !important; }
+div[data-testid="stAlert"]:has([data-testid="stAlertContentError"]) { background:linear-gradient(90deg,#fde8e8,#fff3f3) !important; border-color:#f0b8b4; border-left-color:#c62828; }
+div[data-testid="stAlert"]:has([data-testid="stAlertContentError"]) * { color:#5c1410 !important; }
+div[data-testid="stImageCaption"], figcaption { color:#46596e !important; font-size:12.5px !important; }
+.stFileUploader div, .stFileUploader section { background-color:transparent !important; }
+.stFileUploader, .stFileUploader * { color:#0d1f35; }
+.stFileUploader small, .stFileUploader span { color:#33485e !important; }
+.stFileUploader button { background:#ffffff !important; border:1px solid #9bb8d0 !important; color:#0d1f35 !important; border-radius:10px; }
+.stFileUploader button * { color:#0d1f35 !important; }
+.stFileUploader svg { fill:#33485e; }
 iframe { border-radius:20px; box-shadow:0 14px 34px rgba(13,31,53,.14); }
 .footer { text-align:center; color:#46596e; font:500 12px 'JetBrains Mono',monospace; letter-spacing:.6px; padding:28px 0 6px; line-height:1.9; }
 a { scroll-margin-top:20px; }
@@ -276,7 +289,7 @@ with right:
         for label in class_order:
             score = scores.get(label, 0.0)
             st.markdown(f"<div style='display:flex;justify-content:space-between;font-size:12px;margin:9px 0 4px'><b>{label.replace('_',' ').title()}</b><span>{score*100:.1f}%</span></div>", unsafe_allow_html=True)
-            st.progress(score)
+            st.markdown(f"<div class='rg-bar'><div class='rg-fill' style='width:{score*100:.1f}%'></div></div>", unsafe_allow_html=True)
         boxes = det_result.boxes
         count = len(boxes) if boxes is not None else 0
         st.markdown(f"**Potholes detected:** {count}")
@@ -300,17 +313,105 @@ def get_image_count():
     with open(CSV_PATH, encoding="utf-8-sig", newline="") as f:
         return max(sum(1 for _ in csv.reader(f)) - 1, 0)
 
+def build_map_html():
+    """Build an interactive Leaflet map straight from results_with_gps.csv.
+    Returns (html, note) or (None, reason)."""
+    if not CSV_PATH.exists():
+        return None, "results_with_gps.csv not found"
+    with open(CSV_PATH, encoding="utf-8-sig", newline="") as f:
+        rows = list(csv.DictReader(f))
+    if not rows:
+        return None, "CSV is empty"
+    cols = [c for c in rows[0].keys() if c is not None]
+    low = {c: str(c).strip().lower() for c in cols}
+    lat_col = next((c for c in cols if low[c] in ("lat", "latitude")), None) or next((c for c in cols if "lat" in low[c]), None)
+    lon_col = (next((c for c in cols if low[c] in ("lon", "lng", "long", "longitude")), None)
+               or next((c for c in cols if "lon" in low[c] or "lng" in low[c]), None))
+    if not lat_col or not lon_col:
+        return None, "no latitude/longitude columns found in CSV"
+    label_col = None
+    for key in ("pred", "class", "label", "condition", "category", "type"):
+        label_col = next((c for c in cols if key in low[c] and c not in (lat_col, lon_col)), None)
+        if label_col:
+            break
+    points = []
+    for r in rows:
+        try:
+            lat = float(str(r.get(lat_col, "")).strip())
+            lon = float(str(r.get(lon_col, "")).strip())
+        except ValueError:
+            continue
+        if not (-90 <= lat <= 90 and -180 <= lon <= 180) or (lat == 0 and lon == 0):
+            continue
+        label = (str(r.get(label_col, "")).strip() if label_col else "") or "Observation"
+        info = {str(k): str(v)[:120] for k, v in r.items()
+                if k is not None and k not in (lat_col, lon_col) and v not in (None, "")}
+        info = dict(list(info.items())[:8])
+        points.append({"lat": lat, "lon": lon, "label": label, "info": info})
+    if not points:
+        return None, "no valid GPS rows in CSV"
+    payload = json.dumps(points).replace("</", "<\\/")
+    template = """<!DOCTYPE html><html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+html,body,#map{height:100%;margin:0;font-family:Inter,Arial,sans-serif;}
+.leaflet-control-layers{border-radius:12px !important;padding:6px 10px;font-size:13px;color:#0d1f35;box-shadow:0 6px 18px rgba(13,31,53,.2) !important;}
+.title-box{background:linear-gradient(135deg,#050f1f,#0e4468);color:#fff;padding:9px 14px;border-radius:12px;font:600 12.5px Inter,Arial,sans-serif;box-shadow:0 6px 18px rgba(13,31,53,.3);}
+.title-box b{color:#7ff0e0;font-size:16px;}
+.leaflet-popup-content{font-size:13px;color:#0d1f35;}
+</style></head><body><div id="map"></div>
+<script>
+var data = __DATA__;
+var map = L.map('map', {preferCanvas:true});
+var osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
+var sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles &copy; Esri'});
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function pretty(s){return s.replace(/_/g,' ').replace(/\\b\\w/g,function(c){return c.toUpperCase();});}
+var palette=['#8b5cf6','#06b6d4','#ec4899','#84cc16','#f97316'];
+function colorFor(l){var t=l.toLowerCase();
+  if(t.indexOf('water')>-1)return '#2f7bff'; if(t.indexOf('dry')>-1)return '#f59e0b';
+  if(t.indexOf('clean')>-1)return '#16a34a'; if(t.indexOf('pothole')>-1)return '#e11d48';
+  var h=0;for(var i=0;i<t.length;i++){h=(h*31+t.charCodeAt(i))%palette.length;}return palette[h];}
+var groups={},counts={},bounds=[];
+data.forEach(function(p){
+  var c=colorFor(p.label);
+  var g=groups[p.label]||(groups[p.label]=L.layerGroup().addTo(map));
+  counts[p.label]=(counts[p.label]||0)+1;
+  var rows=Object.keys(p.info).map(function(k){return '<tr><td style="color:#5a6e83;padding:2px 10px 2px 0">'+esc(k)+'</td><td><b>'+esc(p.info[k])+'</b></td></tr>';}).join('');
+  var html='<div style="font-weight:800;color:'+c+';font-size:14px">'+esc(pretty(p.label))+'</div><div style="margin:3px 0 6px;color:#46596e">'+p.lat.toFixed(6)+', '+p.lon.toFixed(6)+'</div><table>'+rows+'</table>';
+  L.circleMarker([p.lat,p.lon],{radius:9,color:'#ffffff',weight:3,fillColor:c,fillOpacity:0.95}).bindPopup(html,{maxWidth:320}).bindTooltip(pretty(p.label)).addTo(g);
+  bounds.push([p.lat,p.lon]);
+});
+if(bounds.length===1){map.setView(bounds[0],16);}else{map.fitBounds(bounds,{padding:[45,45],maxZoom:16});}
+var overlays={};
+Object.keys(groups).forEach(function(k){overlays['<span style="color:'+colorFor(k)+';font-size:16px">&#9679;</span> '+esc(pretty(k))+' ('+counts[k]+')']=groups[k];});
+L.control.layers({'Street map':osm,'Satellite':sat},overlays,{collapsed:false}).addTo(map);
+L.control.scale().addTo(map);
+var title=L.control({position:'topleft'});
+title.onAdd=function(){var d=L.DomUtil.create('div','title-box');d.innerHTML='<b>'+data.length+'</b> GPS observations';return d;};
+title.addTo(map);
+</script></body></html>"""
+    note = f"Map built from CSV columns — latitude: {lat_col}, longitude: {lon_col}, label: {label_col or 'none found'} · {len(points)} points plotted"
+    return template.replace("__DATA__", payload), note
+
+
 st.markdown('<hr><div id="map" class="section-kicker">GEOSPATIAL VISUALISATION</div><div class="section-title">Road safety map</div><div class="section-sub">Explore road-image observations associated with GPS metadata in the project dataset.</div>', unsafe_allow_html=True)
 m1, m2 = st.columns([1, 2])
 with m1:
     st.markdown('<div class="panel"><div style="font-size:26px">📍</div><h3>GPS-tagged dataset</h3><p class="note">The map visualises coordinates associated with the collected road images.</p></div>', unsafe_allow_html=True)
 with m2:
     st.metric("Images with GPS metadata", get_image_count())
-if MAP_PATH.exists():
-    map_html = MAP_PATH.read_text(encoding="utf-8")
-    components.html(map_html, height=620, scrolling=True)
+map_html, map_note = build_map_html()
+if map_html:
+    components.html(map_html, height=620, scrolling=False)
+    st.caption(map_note)
+elif MAP_PATH.exists():
+    st.caption(f"Showing the saved map file instead ({map_note}).")
+    components.html(MAP_PATH.read_text(encoding="utf-8"), height=620, scrolling=True)
 else:
-    st.warning("The map file roadguard_map.html is missing from the repository.")
+    st.warning("No map could be built: " + map_note)
 st.info("Map limitation: coordinates come from image metadata in the dataset. They are not live GPS tracking and have not been independently field-verified.")
 
 # Results
