@@ -1,0 +1,86 @@
+stem,file,split,real,predicted,confidence,latitude,longitude,location,date,time,severity
+wfp1,WFP001.jpeg,train,water_filled_pothole,water_filled_pothole,1.0,32.645962,74.900886,"Jww2+986, Near R.c Plaza, Bari Brahmana, Jammu","Nov 25, 2026",05:04 PM,High
+wfp2,WFP002.jpeg,train,water_filled_pothole,water_filled_pothole,1.0,32.646158,74.900858,"Jww2+986, Near R.c Plaza, Bari Brahmana, Jammu","Nov 25, 2026",05:05 PM,High
+wfp3,WFP003.jpeg,train,water_filled_pothole,water_filled_pothole,1.0,32.64616,74.900882,"Jww2+986, Near R.c Plaza, Bari Brahmana, Jammu","Nov 25, 2026",05:05 PM,High
+wfp4,WFP004.jpeg,train,water_filled_pothole,water_filled_pothole,1.0,32.725251,74.856309,"Pvg4+382, Nawabad, Jammu","Nov 25, 2026",02:52 PM,Medium
+wfp5,WFP005.jpeg,train,water_filled_pothole,water_filled_pothole,1.0,32.675797,74.940653,"MWHR+287, Chowadhi, Jammu","Nov 25, 2026",08:34 AM,High
+wfp6,WFP006.jpeg,train,water_filled_pothole,water_filled_pothole,1.0,32.675787,74.940629,"MWHR+287, Chowadhi, Jammu","Nov 25, 2026",08:33 AM,High
+wfp7,WFP007.jpeg,train,water_filled_pothole,water_filled_pothole,1.0,32.718244,74.873474,"1, Jammu","Nov 27, 2026",12:04 PM,Medium
+wfp8,WFP008.jpeg,train,water_filled_pothole,water_filled_pothole,1.0,32.74947,74.855356,"8, Sarwal, New Plot, Jammu","Nov 26, 2026",05:56 PM,Medium
+wfp9,WFP009.jpeg,train,water_filled_pothole,water_filled_pothole,1.0,32.759908,74.849648,"662, Bhawani Nagar, Janipur, Jammu","Nov 26, 2026",10:52 AM,High
+wfp10,WFP010.jpeg,val,water_filled_pothole,dry_pothole,0.86,32.717982,74.861889,"Pv96+8j6, University Rd, Sanjay Nagar, Gujarbasti, Jammu","Nov 25, 2026",05:43 PM,High
+wfp11,WFP011.jpeg,val,water_filled_pothole,water_filled_pothole,0.75,32.745291,74.868079,"60, Karan Nagar, Jammu","Nov 25, 2026",08:33 AM,Medium
+wfp12,WFP012.jpeg,val,water_filled_pothole,water_filled_pothole,0.95,32.744702,74.866762,"Pvv8+vm, Karan Nagar, Jammu","Nov 25, 2026",08:36 AM,Medium
+wfp13,WFP013.jpeg,train,water_filled_pothole,water_filled_pothole,1.0,32.718237,74.873678,"Pv9f+8jm, Bahu Rd, University of Jammu, Gujarbasti, Jammu","Nov 30, 2026",12:46 PM,High
+wfp14,WFP014.jpeg,train,water_filled_pothole,water_filled_pothole,1.0,32.703768,74.877844,"106, Behind Lemon Tree Hotel, Sector 9, Trikuta Nagar, Jammu","Dec 01, 2026",03:01 PM,High
+wfp15,WFP015.jpeg,train,water_filled_pothole,water_filled_pothole,1.0,32.697127,74.881342,"Trikuta Apartment, Trikuta Nagar, Jammu","Dec 01, 2026",03:04 PM,High
+wfp16,WFP016.jpeg,train,water_filled_pothole,water_filled_pothole,1.0,32.696921,74.881314,"70, Anant Arcade Marg, Trikuta Nagar, Jammu","Dec 01, 2026",03:05 PM,High
+wfp17,WFP017.jpeg,train,water_filled_pothole,water_filled_pothole,1.0,32.677702,74.89182,"15, Narwal, Jammu","Dec 01, 2026",03:15 PM,Medium
+wfp18,WFP018.jpeg,train,water_filled_pothole,water_filled_pothole,1.0,32.677701,74.89127,"15, Narwal, Jammu","Dec 01, 2026",03:17 PM,Medium
+wfp19,WFP019.jpeg,train,water_filled_pothole,water_filled_pothole,1.0,32.67748,74.89224,"15, Narwal, Jammu","Dec 01, 2026",03:18 PM,High
+wfp20,WFP020.jpeg,train,water_filled_pothole,water_filled_pothole,1.0,32.677159,74.892638,"26, Narwal, Jammu","Dec 01, 2026",03:10 PM,High
+dp1,DP001.jpeg,train,dry_pothole,dry_pothole,1.0,32.718263,74.861028,"269, University of Jammu, Gujarbasti, Jammu","Nov 25, 2026",05:23 PM,Medium
+dp2,DP002.jpeg,train,dry_pothole,dry_pothole,1.0,32.718098,74.859771,"61, 4th Tawi Bridge to Bikram Chowk, Near Jammu University, University of Jammu, Gujarbasti, Jammu","Nov 25, 2026",05:26 PM,Low
+dp3,DP003.jpeg,train,dry_pothole,dry_pothole,1.0,32.717631,74.859634,"1, 4th Bridge to Bikram Chowk, Sanjay Nagar, Gujarbasti, Jammu","Nov 25, 2026",05:29 PM,Low
+dp4,DP004.jpeg,train,dry_pothole,dry_pothole,0.69,32.718041,74.860162,"12, University of Jammu, Gujarbasti, Jammu","Nov 25, 2026",05:38 PM,Medium
+dp5,DP005.jpeg,train,dry_pothole,dry_pothole,1.0,32.717982,74.861889,"Pv96+8j6, University Road, Sanjay Nagar, Gujarbasti, Jammu","Nov 25, 2026",05:43 PM,High
+dp7,DP007.jpeg,train,dry_pothole,dry_pothole,1.0,32.7362,74.8676,"PVP9+F37, Raj Tilak Road, Purani, Mandi, Pakki, Dhaki, Jammu","Nov 25, 2026",11:44 AM,High
+dp8,DP008.jpeg,train,dry_pothole,dry_pothole,0.99,32.7362,74.8676,"PVP9+F37, Raj Tilak Road, Purani, Mandi, Pakki, Dhaki, Jammu","Nov 25, 2026",11:44 AM,Medium
+dp9,DP009.jpeg,train,dry_pothole,dry_pothole,1.0,32.645059,74.899292,"Jvwx+5w, Jammu","Nov 25, 2026",04:48 PM,Medium
+dp10,DP010.jpeg,train,dry_pothole,dry_pothole,1.0,32.644512,74.898122,"Krishna Enterprises 24 Sicop Industrial Area, Industrial Complex, Near JK Bank ATM, Birpur, Jammu","Nov 25, 2026",04:50 PM,Medium
+dp11,DP011.jpeg,val,dry_pothole,dry_pothole,1.0,32.644485,74.898098,"Krishna Enterprises 24 Sicop Industrial Area, Industrial Complex, Near JK Bank ATM, Birpur, Jammu","Nov 25, 2026",04:59 PM,High
+dp12,DP012.jpeg,val,dry_pothole,dry_pothole,0.97,32.645281,74.90084,"Jww2+26p, Near Sidco Complex, Bari Brahmana, Jammu","Nov 25, 2026",05:03 PM,Medium
+dp13,DP013.jpeg,val,dry_pothole,dry_pothole,0.98,32.646871,74.899446,"15, Bari Brahmana, Samba","Nov 25, 2026",05:07 PM,Low
+dp14,DP014.jpeg,train,dry_pothole,dry_pothole,1.0,32.747222,74.846667,"505-a, Rehari Colony, Jammu","Nov 25, 2026",05:15 PM,High
+dp15,DP015.jpeg,train,dry_pothole,dry_pothole,1.0,32.747106,74.8466,"505-a, Rehari Colony, Jammu","Nov 25, 2026",05:14 PM,High
+dp16,DP016.jpeg,train,dry_pothole,dry_pothole,1.0,32.725266,74.856324,"Pvg4+382, Nawabad, Jammu","Nov 25, 2026",02:52 PM,Medium
+dp17,DP017.jpeg,train,dry_pothole,dry_pothole,0.97,32.693019,74.880935,"Mvvj+6c3, Trikuta Nagar, Jammu","Nov 25, 2026",02:48 PM,Medium
+dp18,DP018.jpeg,train,dry_pothole,dry_pothole,1.0,32.735,74.8671,"149, Old Hospital Road, Pakki Dhaki, Old Heritage City, Jammu","Nov 25, 2026",11:03 AM,High
+dp19,DP019.jpeg,train,dry_pothole,dry_pothole,0.99,32.7349,74.867,"6, Opposite Dayal House, Purani Mandi, Pakki Dhaki, Olde Heritage City, Jammu","Nov 25, 2026",11:00 AM,High
+dp20,DP020.jpeg,train,dry_pothole,dry_pothole,0.99,32.7347,74.8668,"JMC-MAL-011-208-2035, Kanak Mandi, Pakki Dhaki, Old Heritage City, Jammu","Nov 25, 2026",11:00 AM,Medium
+dp21,DP021.jpeg,train,dry_pothole,dry_pothole,1.0,32.7346,74.8667,"415, Old Hospital Road, Kanak Mandi, Pakki Dhaki, Old Heritage City, Jammu","Nov 25, 2026",11:01 AM,High
+dp22,DP022.jpeg,train,dry_pothole,dry_pothole,1.0,32.719956,74.865153,"University Road, Prem Nagar, Jammu","Nov 25, 2026",10:11 AM,Medium
+dp23,DP023.jpeg,val,dry_pothole,dry_pothole,1.0,32.734907,74.867128,"Prade, Prem Nagar, Jammu","Nov 25, 2026",10:37 AM,High
+dp24,DP024.jpeg,val,dry_pothole,dry_pothole,0.99,32.734883,74.866891,"Prade, Prem Nagar, Jammu","Nov 25, 2026",10:37 AM,High
+dp25,DP025.jpeg,val,dry_pothole,dry_pothole,1.0,32.734809,74.866811,"Prade, Prem Nagar, Jammu","Nov 25, 2026",10:38 PM,Medium
+dp26,DP026.jpeg,train,dry_pothole,dry_pothole,0.99,32.734589,74.866662,"Prade, Prem Nagar, Jammu","Nov 25, 2026",10:38 AM,High
+dp27,DP027.jpeg,train,dry_pothole,dry_pothole,1.0,32.669153,74.931029,"JMC-GKL-068-663-6042, Sainik Colony Extension, Jammu","Nov 25, 2026",09:11 AM,High
+dp28,DP028.jpeg,train,dry_pothole,dry_pothole,0.97,32.669193,74.931097,"JMC-GKL-068-663-6042, Sainik Colony Extension, Jammu","Nov 25, 2026",09:11 AM,High
+dp29,DP029.jpeg,train,dry_pothole,dry_pothole,0.97,32.676261,74.940888,"MWHR+287, Chowadhi, Jammu","Nov 25, 2026",08:31 AM,Medium
+dp30,DP030.jpeg,train,dry_pothole,dry_pothole,1.0,32.744857,74.867058,"Prem Nagar, Jammu","Nov 24, 2026",06:13 PM,High
+dp31,DP031.jpeg,train,dry_pothole,dry_pothole,1.0,32.727231,74.852748,"248, Canal Road, Near Ggm Science College, Resham Ghar Colony, Jammu","Nov 24, 2026",04:04 PM,High
+dp32,DP032.jpeg,train,dry_pothole,dry_pothole,1.0,32.727308,74.852268,"Pvg2+xx, Resham Ghar Colony, Jammu","Nov 24, 2026",04:05 PM,High
+dp33,DP033.jpeg,train,dry_pothole,dry_pothole,0.99,32.71832,74.861641,"Vikram Chowk, 242, University Rd, University of Jammu, Gujarbasti, Jammu","Nov 25, 2026",05:21 PM,Low
+dp34,DP0034.jpeg,train,dry_pothole,dry_pothole,0.97,32.720082,74.871387,"Pvcc+2qr karma Ground, University of Jammu, Gujarbasti, Jammu","Nov 27, 2026",11:01 AM,High
+dp35,DP035.jpeg,val,dry_pothole,dry_pothole,0.97,32.720761,74.87049,"Pvcc+65r, University of Jammu, Gujarbasti, Jammu","Nov 27, 2026",10:59 AM,High
+dp36,DP036.jpeg,val,dry_pothole,dry_pothole,1.0,32.720759,74.870485,"Pvcc+65r, University of Jammu, Gujarbasti, Jammu","Nov 27, 2026",10:59 AM,High
+dp37,DP037.jpeg,val,dry_pothole,dry_pothole,0.93,32.71824,74.873459,"1, Jammu","Nov 27, 2026",12:04 PM,High
+dp38,DP038.jpeg,train,dry_pothole,dry_pothole,1.0,32.720639,74.871319,"Pvcc+5q4, University of Jammu, Gujarbasti, Jammu","Nov 27, 2026",11:57 AM,Medium
+dp39,DP039.jpeg,train,dry_pothole,dry_pothole,1.0,32.720674,74.871313,"Pvcc+5q4, University of Jammu, Gujarbasti, Jammu","Nov 27, 2026",11:57 AM,High
+dp40,DP040.jpeg,train,dry_pothole,dry_pothole,1.0,32.751158,74.854659,"30082, Sarwal, Jawahar Nagar, Janipur, Jammu","Nov 26, 2026",05:46 PM,Medium
+dp41,DP041.jpeg,train,dry_pothole,dry_pothole,0.69,32.750931,74.85529,"Jmc-srw-018-420-4051, Lower Laxmi Nagar, Jammu","Nov 26, 2026",05:48 PM,Medium
+dp42,DP042.jpeg,train,dry_pothole,dry_pothole,1.0,32.750816,74.855498,"225, Jawahar Nagar, Sarwal, Janipur, Jammu","Nov 26, 2026",05:49 PM,Medium
+dp43,DP043.jpeg,train,dry_pothole,dry_pothole,1.0,32.7199,74.8695,"PVC9+3XP, University of Jammu, Gujarbasti, Jammu","Nov 26, 2026",04:26 PM,High
+dp44,DP044.jpeg,train,dry_pothole,dry_pothole,1.0,32.7199,74.8695,"PVC9+3XP, University of Jammu, Gujarbasti, Jammu","Nov 26, 2026",04:26 PM,High
+dp45,DP045.jpeg,train,dry_pothole,dry_pothole,1.0,32.760906,74.850728,"4/77, Bhawani Nagar, Janipur, Jammu","Nov 26, 2026",10:50 AM,Medium
+dp46,DP046.jpeg,train,dry_pothole,dry_pothole,1.0,32.760054,74.849702,"Qr6x+2r9, Janipur, Jammu","Nov 26, 2026",10:52 AM,High
+dp47,DP047.jpeg,val,dry_pothole,dry_pothole,0.82,32.754257,74.771103,"Qq3c+g9, Jammu","Nov 26, 2026",12:51 PM,High
+dp48,DP048.jpeg,val,dry_pothole,dry_pothole,1.0,32.753894,74.770857,"Qq3c+g9, Jammu","Nov 26, 2026",12:51 PM,High
+dp49,DP049.jpeg,val,dry_pothole,dry_pothole,1.0,32.753746,74.770758,"Qq3c+g9, Jammu","Nov 26, 2026",12:50 PM,High
+dp50,DP050.jpeg,train,dry_pothole,dry_pothole,1.0,32.753695,74.770697,"Qq3c+g9, Jammu","Nov 26, 2026",12:50 PM,High
+dp51,DP051.jpeg,train,dry_pothole,dry_pothole,1.0,32.753706,74.770566,"Qq3c+g9, Jammu","Nov 26, 2026",12:50 PM,Medium
+dp52,DP052.jpeg,train,dry_pothole,dry_pothole,1.0,32.753722,74.770459,"Qq3c+g9, Jammu","Nov 26, 2026",12:50 PM,High
+dp53,DP053.jpeg,train,dry_pothole,dry_pothole,1.0,32.753729,74.770297,"Qq3c+g9, Jammu","Nov 26, 2026",12:50 PM,High
+dp54,DP054.jpeg,train,dry_pothole,dry_pothole,1.0,32.753686,74.770108,"Qq3c+g9, Jammu","Nov 26, 2026",12:50 PM,High
+dp55,DP055.jpeg,train,dry_pothole,dry_pothole,1.0,32.753683,74.769998,"Qq3c+g9, Jammu","Nov 26, 2026",12:40 PM,Medium
+piccleanroad1,PIC_CLEAN_ROAD_1.jpeg,train,clean_road,clean_road,1.0,32.7254,74.8502,"PVG2+, Nawabad, Jammu","Nov 24, 2026",02:27 PM,
+piccleanroad2,PIC_CLEAN_ROAD_2.jpeg,train,clean_road,clean_road,1.0,32.72638,74.854629,"Pvg3+hwv, Resham Ghar Colony, Jammu","Nov 24, 2026",04:01 PM,
+piccleanroad3,PIC_CLEAN_ROAD_3.jpeg,train,clean_road,clean_road,1.0,32.726821,74.853405,"Pvg3+qcf, Opposite Ggm Science College, Canal Road, Jammu","Nov 24, 2026",04:03 PM,
+piccleanroad4,PIC_CLEAN_ROAD_4.jpeg,train,clean_road,clean_road,1.0,32.718931,74.86351,"Pv97+99p, University of Jammu, Gujarbasti, Jammu","Nov 27, 2026",11:36 AM,
+piccleanroad5,PIC_CLEAN_ROAD_5.jpeg,train,clean_road,clean_road,1.0,32.719128,74.871976,"Pv9c+rrq, University of Jammu, Gujarbasti, Jammu","Nov 27, 2026",12:01 PM,
+piccleanroad6,PIC_CLEAN_ROAD_6.jpeg,train,clean_road,clean_road,0.99,32.751012,74.855197,"Ov24+c48, Near Ellahaqui Dehati Bank, Sarwal, Janipur, Jammu","Nov 26, 2026",05:47 PM,
+piccleanroad7,PIC_CLEAN_ROAD_7.jpeg,train,clean_road,clean_road,1.0,32.750386,74.856058,"Jmc-srw-018-420-4053, Lower Laxmi Nagar, Jammu","Nov 26, 2026",05:50 PM,
+piccleanroad8,PIC_CLEAN_ROAD_8.jpeg,train,clean_road,clean_road,0.99,32.750002,74.856082,"140-b, Lower Laxmi Nagar, Jammu","Nov 26, 2026",05:57 PM,
+piccleanroad9,PIC_CLEAN_ROAD_9.jpeg,train,clean_road,clean_road,0.99,32.750844,74.855472,"225, Jawahar Nagar, Sarwal, Janipur, Jammu","Nov 26, 2026",06:00 PM,
+piccleanroad10,PIC_CLEAN_ROAD_10.jpeg,val,clean_road,clean_road,0.99,32.7199,74.8694,"PVC9+3XP, University of Jammu, Gujarbasti, Jammu","Nov 26, 2026",04:26 PM,
+unevenkutcharoad1,UNEVEN_KUTCHA_ROAD_01.jpeg,val,clean_road,dry_pothole,0.91,32.676284,74.940976,"MWHR+287, Chowadhi, Jammu","Nov 25, 2026",08:32 AM,
